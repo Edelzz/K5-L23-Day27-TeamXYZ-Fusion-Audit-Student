@@ -185,22 +185,72 @@ def implied_speed(ctx):
     return out
 
 
-@rule("no_support")
-def no_support(ctx):
-    """Cuboid with almost no LiDAR points inside for several consecutive frames."""
-    th, out = ctx["th"], []
+def support_counts(ctx):
+    """Count non-road points once per box, sharing results across support rules."""
+    if "support_counts" in ctx:
+        return ctx["support_counts"]
+    counts = {}
     clouds = {}
     for tid, rows in ctx["tracks"].items():
-        bad = []
+        counts[tid] = {}
         for row in rows:
             if row["frame"] not in clouds:
                 clouds[row["frame"]] = read_pcd_xyz(ctx["dir"] / f"lidar/{row['frame']:06d}.pcd")
             cloud = clouds[row["frame"]]
             above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]  # ignore road points
-            if points_in_box(above_floor, row) < th["min_points"]:
-                bad.append(row["frame"])
+            counts[tid][row["frame"]] = points_in_box(above_floor, row)
+    ctx["support_counts"] = counts
+    return counts
+
+
+@rule("no_support")
+def no_support(ctx):
+    """Cuboid with almost no LiDAR points inside for several consecutive frames."""
+    th, out = ctx["th"], []
+    for tid, counts in support_counts(ctx).items():
+        bad = [frame for frame, count in counts.items() if count < th["min_points"]]
         for start, end in runs(bad, th["no_support_frames"]):
             out.append(flag(ctx, "support", "no_support", f"< {th['min_points']} pts", "", tid, start, end))
+    return out
+
+
+@rule("point_drop")
+def point_drop(ctx):
+    """Look for a sharp loss of support relative to three adjacent prior frames."""
+    th, out = ctx["th"], []
+    for tid, counts in support_counts(ctx).items():
+        for frame, count in counts.items():
+            previous = [counts.get(frame - step) for step in (1, 2, 3)]
+            if None in previous:
+                continue
+            baseline = float(np.median(previous))
+            if baseline < th["min_points"] or baseline <= 0:
+                continue
+            drop = 1 - count / baseline
+            if drop >= th["point_drop_ratio"]:
+                out.append(flag(ctx, "support", "point_drop",
+                                f"{baseline:g} -> {count} pts (-{drop:.1%})",
+                                track_id=tid, frame_from=frame, frame_to=frame))
+    return out
+
+
+@rule("class_height")
+def class_height(ctx):
+    """Group height outliers using class-specific bands learned on practice data."""
+    out = []
+    for tid, rows in ctx["tracks"].items():
+        bad = {}
+        for row in rows:
+            cls = row["cls"]
+            bounds = ctx["th"]["height_by_class"].get(cls)
+            if bounds and not bounds[0] <= row["h"] <= bounds[1]:
+                bad.setdefault(cls, {})[row["frame"]] = row["h"]
+        for cls, heights in bad.items():
+            for start, end in runs(heights):
+                values = [heights[i] for i in range(start, end + 1)]
+                out.append(flag(ctx, "label", "class_height",
+                                f"{cls} h={min(values):.3f}..{max(values):.3f} m",
+                                track_id=tid, frame_from=start, frame_to=end))
     return out
 
 

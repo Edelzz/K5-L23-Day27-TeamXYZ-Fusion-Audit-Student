@@ -1,0 +1,16 @@
+# Team XYZ · Nhánh B · Dự thảo từ sequence 01–04, chưa khóa
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: trung vị residual của 40 track có ghép là 2,55 px. Cam03/01 vượt 8,73 px trong 12 frame liên tiếp, chọn 3 để bỏ dao động 1–2 frame.
+moving_px: 6.0          # lý do: ngoài cam05/03, chênh trung vị chạy trừ đỗ tối đa 4,48 px. Cam05/03 có 10 frame vượt 6 px.
+moving_speed_ms: 1.0    # lý do: các track 1–6 đạt 0,36–0,75 m/s, track 7–10 đạt 6,77–13,36 m/s. ID 90 có tốc độ 0.
+size_cv: 0.05           # lý do: 40/41 track có CV ≤ 0,021 và một track đạt 0,1111. Luật dùng 2 lần ngưỡng này cho biến đổi từng chiều.
+yaw_jump_deg: 120       # lý do: 40/41 track có bước yaw lớn nhất 0° và một track đạt 180°. Mốc 120° tách đảo hướng khỏi góc quay nhỏ.
+v_max_car_ms: 50        # lý do: speed_ms trung vị từng track tối đa 13,36 m/s, hai bước tức thời đạt 84 m/s. Giữ mốc 50 giữa hai mức.
+no_support_frames: 3    # lý do: ID 90 của 04 có 8 frame đều 0 điểm. 40 track còn lại luôn có ít nhất 10 điểm. Yêu cầu 3 frame để bỏ mất điểm thoáng qua.
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+point_drop_ratio: 0.5   # lý do: mức giảm lớn nhất 28,4% so với trung vị 3 frame trước. Chọn mất ít nhất một nửa điểm để ưu tiên biến động lớn.
+height_by_class:
+  Car: [1.35, 1.75]     # lý do: 808 hộp Car cao 1,455–1,595 m. Chừa biên ít nhất 0,10 m mỗi phía cho lô này.
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, point_drop, class_height]
