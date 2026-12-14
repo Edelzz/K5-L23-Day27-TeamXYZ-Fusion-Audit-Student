@@ -14,13 +14,11 @@
 - Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ trên 41 track (808 cuboid, `sequence_01–04`): xem [ket-qua/check_report.md](../../ket-qua/check_report.md).
   - Kết quả xác nhận trên `sequence_01–04`: máy báo **8 cờ** (`2, 0, 4, 2`), nhóm xác nhận đúng **8/8** (`precision = 8/8`, 0 cờ sai). Hai luật nhánh B (`point_drop`, `class_height`) ghi nhận **0 cờ** trên `01–04` nên chưa đo được precision thực tế.
   - Tách nguyên nhân calibration vs đồng bộ: `sequence_01` `cam03` (`f8–19`) nhảy cả xe đỗ (`1.37 -> 18.71 px`) và xe chạy (`2.89 -> 20.53 px`) → lệch calibration (`SNS`); `sequence_03` `cam05` (`f0–9`) xe đỗ khớp (`1.93 px`) còn xe chạy lệch mạnh (`12.48 px`, chênh `9.7 px`) → lệch đồng bộ thời gian (`SNS`/`PRC`).
-- Quỹ lượt mở ảnh:
-  - Đã ghi trong [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv): **`21 / 30` lượt** cho `sequence_01–04` (`sequence_01`: 6, `sequence_02`: 2, `sequence_03`: 8, `sequence_04`: 5 — dòng `2–22`), còn dự phòng **9 lượt** cho `sequence_05`.
-  - Đối với `sequence_05`, P2 đã xác nhận `3/3` cờ trong [ket-qua/flags_holdout.csv](../../ket-qua/flags_holdout.csv) (báo cáo P2 và [ket-qua/decision.md](../../ket-qua/decision.md) tham chiếu thêm 5 lượt kiểm trên CVAT cho `sequence_05`, nâng tổng thực tế nhóm dự kiến lên `26 / 30` lượt khi P3 hợp nhất vào `audit_log.csv`).
+- Quỹ lượt mở ảnh trong [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv): đã ghi đầy đủ **`26 / 30` lượt** cho cả 5 sequence (`sequence_01`: 6, `sequence_02`: 2, `sequence_03`: 8, `sequence_04`: 5, `sequence_05`: 5 — dòng `2–27`; mỗi sequence `<= 10` lượt, mỗi track `<= 3` lượt; còn dư **`4 / 30` lượt**).
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
-Chạy đúng một lần trên `data/sequence_05` sau tag `lock-d27` (`92be533`) với bộ ngưỡng đã khóa; chi tiết trong [ket-qua/flags_holdout.csv](../../ket-qua/flags_holdout.csv) (dòng `2–4`):
+Chạy đúng một lần trên `data/sequence_05` sau tag `lock-d27` (`92be533`) với bộ ngưỡng đã khóa; chi tiết trong [ket-qua/flags_holdout.csv](../../ket-qua/flags_holdout.csv) (dòng `2–4`) và `5` lượt đối chiếu trên CVAT của P2 trong [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv) (dòng `23–27`):
 
 - **Tổng cờ phát hiện & xác nhận:** **3 / 3 cờ đúng** (`checked=yes, correct=yes`), 0 cờ sai; hai luật nhánh B (`point_drop`, `class_height`) cho `0` cờ.
   1. `sequence_05`, `cam01`, frame `12–19` — `calib_step = 0.75 deg` (`> 0.5°`): từ `f0–11` trung vị ~`1.5–3 px`; từ `f12–19` cả xe đỗ (`12.4–16.2 px`) lẫn xe chạy (`10.4–13.0 px`) cùng nhảy lệch → lệch calibration (`SNS`).
@@ -42,9 +40,9 @@ Tổng hợp 15 đơn vị `camera × sequence` trong [ket-qua/qc6.csv](../../ke
 
 ## 5. Phân công nhánh B
 
-- **P1 (Nguyễn Văn Nhất):** Chốt 8 ngưỡng nhánh B trong `thresholds.yaml`, bảng trung vị 12 cặp camera × sequence trong `check_report.md`, kiểm 6 lượt `sequence_01` trên CVAT.
-- **P2 (Lê Minh Thắng):** Sinh `track_health_01..04.csv`, kiểm luật `point_drop`, cập nhật `checked/correct` cho 8/8 cờ `01–04`, khóa tag `lock-d27` (`92be533`), chạy duy nhất 1 lần và xác nhận `3/3` cờ `sequence_05` trong `flags_holdout.csv`.
-- **P3 (Nguyễn Hữu Lộc):** Quản lý quỹ `audit_log.csv` (`21/30` lượt cho `01–04`), đối chiếu `sequence_02` (0 cờ) và `sequence_03` (`ID 4–6`).
+- **P1 (Nguyễn Văn Nhất):** Chốt 8 ngưỡng nhánh B trong `thresholds.yaml`, bảng trung vị 12 cặp camera × sequence và kết luận `Rework (SNS)` cho `sequence_01 cam03` trong `check_report.md`, kiểm 6 lượt `sequence_01` trên CVAT.
+- **P2 (Lê Minh Thắng):** Sinh `track_health_01..04.csv`, kiểm luật `point_drop`, cập nhật `checked/correct` cho 8/8 cờ `01–04`, khóa tag `lock-d27` (`92be533`), chạy duy nhất 1 lần và xác nhận `3/3` cờ `sequence_05` (`5` lượt CVAT) trong `flags_holdout.csv`.
+- **P3 (Nguyễn Hữu Lộc):** Quản lý quỹ `audit_log.csv` (`26/30` lượt cho `01–05`, dòng `2–27`), đối chiếu `sequence_02` (0 cờ) và `sequence_03` (`ID 4–6`).
 - **P4 (Nguyễn Tiến Đạt):** Kiểm luật `class_height` (`808` cuboid `Car` cao `1.455–1.595 m`), xác nhận `4/4` cờ `sequence_03` (`7` lượt), lập `qc6.csv` (`15` dòng) và `decision.md`.
 - **P5 (Nguyễn Minh Đức):** Điều phối và giữ mốc giờ (`15, 40, 80, 95, 135` phút), cùng P1 đối chiếu `cam03` `sequence_01` (`f7–8`), tổng hợp báo cáo nhóm, kiểm nguồn số liệu trên 5 slide, xuất [ket-qua/present.pdf](../../ket-qua/present.pdf) và kiểm tra đủ 5 báo cáo cá nhân trước khi nộp LMS.
 - Hai luật bổ sung nhánh B (`point_drop`, `class_height`) đều cho `0` cờ trên cả `01–04` và `05`, do đó chưa đánh giá được precision thực tế (chỉ xác minh logic bằng bộ kiểm thử `tests/test_branch_b.py`).
