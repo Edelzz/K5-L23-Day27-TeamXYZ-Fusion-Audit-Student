@@ -1,7 +1,7 @@
-# Team XYZ · Nhánh B · Dự thảo từ sequence 01–04, chưa khóa
+# Team XYZ · Nhánh B · Ngưỡng P1 đề xuất sau khi kiểm 01–04, chưa khóa
 calib_deg: 0.5          # tiêu chí lô, không đổi
 calib_min_frames: 3     # lý do: trung vị residual của 40 track có ghép là 2,55 px. Cam03/01 vượt 8,73 px trong 12 frame liên tiếp, chọn 3 để bỏ dao động 1–2 frame.
-moving_px: 6.0          # lý do: ngoài cam05/03, chênh trung vị chạy trừ đỗ tối đa 4,48 px. Cam05/03 có 10 frame vượt 6 px.
+moving_px: 6.0          # lý do: ngoài cam05 của 03, chênh lệch tối đa 4,48 px. Mức 5 và 6 px đều giữ đoạn 0–9, còn 7 px tách thành hai đoạn.
 moving_speed_ms: 1.0    # lý do: các track 1–6 đạt 0,36–0,75 m/s, track 7–10 đạt 6,77–13,36 m/s. ID 90 có tốc độ 0.
 size_cv: 0.05           # lý do: 40/41 track có CV ≤ 0,021 và một track đạt 0,1111. Luật dùng 2 lần ngưỡng này cho biến đổi từng chiều.
 yaw_jump_deg: 120       # lý do: 40/41 track có bước yaw lớn nhất 0° và một track đạt 180°. Mốc 120° tách đảo hướng khỏi góc quay nhỏ.
