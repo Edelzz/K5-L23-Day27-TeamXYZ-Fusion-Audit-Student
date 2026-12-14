@@ -27,7 +27,7 @@ Sáu lượt xem được ghi tại [nhật ký nhóm, dòng 2–7](../../ket-qu
 
 | Cờ | Đối chiếu và kết luận | Đề xuất |
 |---|---|---|
-| calib_step · cam03 · frame 8–19 | Từ frame 7 sang 8, độ lệch của xe đỗ ID 2 tăng từ 0,79 lên 15,79 px và của xe chạy ID 7 tăng từ 3,03 lên 23,64 px. Cả hai vẫn lệch tại frame 19. Ma trận ngoại chuẩn thay đổi 0,90° đúng tại frame 8. | Hold cam03 trong đoạn 8–19 (SNS). Kiểm lại sau hiệu chỉnh với giới hạn 0,5°. |
+| calib_step · cam03 · frame 8–19 | Từ frame 7 sang 8, độ lệch của xe đỗ ID 2 tăng từ 0,79 lên 15,79 px và của xe chạy ID 7 tăng từ 3,03 lên 23,64 px. Cả hai vẫn lệch tại frame 19. Ma trận ngoại chuẩn thay đổi 0,90° đúng tại frame 8. | Tôi thống nhất với [quyết định Rework của nhóm](../../ket-qua/decision.md#L7) cho cam03, frame 8–19 (SNS). Sau khi hiệu chỉnh ngoại chuẩn, độ lệch trung vị từng frame phải ≤ 0,5° (khoảng 8,7 px). |
 | size_drift · cam01 · ID 3 · frame 10–19 | Hộp ở frame 9 dài 4,352 m. Từ frame 10, hộp dài thêm 1,088 m nhưng không chứa thêm điểm LiDAR nào trong 10/10 frame khi so với hộp cùng tâm, cùng hướng và chiều dài ban đầu. | Rework ID 3 trong đoạn 10–19 (LBL). Kiểm lại hai đầu hộp và mức thay đổi kích thước tối đa 10%. |
 
 **Thay đổi sau khi thử ngưỡng.** Ban đầu, nếu chỉ đếm số cờ, các mức moving_px 4, 6 và 8 đều cho 8 cờ nên có vẻ tương đương. Khi đối chiếu phạm vi trên cam05 của sequence 03, các mức trên lần lượt cho đoạn 0–11, 0–9 và 0–5. Kết quả này làm thay đổi tiêu chí chọn ngưỡng từ chỉ đếm số cờ sang kiểm cả mốc đầu và cuối. Đề xuất giữ 6 px vì kết quả cũng ổn định khi giảm xuống 5 px, còn tăng lên 7 px làm tách đoạn.

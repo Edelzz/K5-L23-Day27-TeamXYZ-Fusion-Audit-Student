@@ -82,7 +82,9 @@ Các bảng dưới đây đối chiếu ghi nhận trong nhật ký với số 
 | Frame 8 | 15,79 | 23,64 | 19,09 | 22,17 |
 | Frame 19 | 15,95 | 22,45 | 18,01 | 20,45 |
 
-Từ frame 7 sang 8, trung vị hai nhóm cùng tăng hơn 17 px. Đến frame 19 cả hai vẫn lệch. Ma trận xoay trong calib_log.json thay đổi 0,90° đúng tại frame 8 trên cam03, hai camera còn lại không có bước xoay. Giá trị 1,10° trong flags_01.csv là góc ước lượng từ độ lệch ảnh. Hai phép đo cùng chỉ tới calibration cam03 từ frame 8. Đề xuất Hold cam03 đoạn 8–19 (SNS). Chỉ mở lại khi kiểm lại ngoại chuẩn và xác nhận độ lệch trung vị từng frame không vượt 0,5° cho cả đoạn.
+Từ frame 7 sang 8, độ lệch trung vị của cả xe đỗ và xe chạy tăng hơn 17 px. Đến frame 19 cả hai nhóm vẫn lệch. Ma trận xoay trong `calib_log.json` thay đổi 0,90° đúng tại frame 8 trên cam03, hai camera còn lại không có bước xoay. Giá trị 1,10° trong `flags_01.csv` là góc ước lượng từ độ lệch ảnh, vượt ngưỡng 0,5°.
+
+**Quyết định cuối cùng của nhóm — Rework cam03, frame 8–19 (SNS).** Kết quả kiểm tại [dòng 2–4 của nhật ký](audit_log.csv#L2-L4) và bước xoay tại frame 8 xác nhận lỗi ngoại chuẩn. Hiệu chỉnh cam03 từ frame 8 và chỉ bàn giao lại khi độ lệch trung vị từng frame trong đoạn 8–19 không vượt 0,5° (khoảng 8,7 px). Xem [phiếu QC](qc6.csv#L3) và [quyết định bàn giao](decision.md#L7).
 
 | Track 3, cam01 | Dài (m) | Rộng (m) | Cao (m) | Điểm trong hộp sau lọc |
 |---|---:|---:|---:|---:|
