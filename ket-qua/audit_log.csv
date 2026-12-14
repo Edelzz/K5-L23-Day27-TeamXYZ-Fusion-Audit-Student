@@ -20,3 +20,8 @@ sequence_04,19,5,cam01,P2,"Kiem co size_plausible track 5 tai frame 19 de xac nh
 sequence_04,4,90,cam01,P2,"Kiem co no_support track 90 tai frame 4 (< 10 diem LiDAR)","Cuboid track 90 xuat hien o cam01 (1381.6, 557.6) voi 0 diem LiDAR tren mat duong va khong co detection 2D ghep cap."
 sequence_04,7,90,cam01,P2,"Kiem co no_support track 90 tai frame 7 giua doan f4-11","Van 0 diem LiDAR trong hop, khong bi che khuat va khong thay xe tai vi tri chieu; dau hieu box ma."
 sequence_04,11,90,cam01,P2,"Kiem co no_support track 90 tai frame 11 cuoi doan ton tai","0 diem LiDAR xuyen suot ca 8 frame f4-11, khong co xe that; xac nhan box ma (ghost LBL/MDL)."
+sequence_05,11,6,cam01,P2,"Kiem co calib_step cam01 truoc moc frame 12 (ID 6 xe do)","Truoc moc hinh chieu khop xe; trung vi cam01 do 2.7 px, chay 2.8 px."
+sequence_05,12,6,cam01,P2,"Kiem co calib_step cam01 tai frame bat dau 12 (ID 6 xe do)","Tu frame 12 ca xe do (13.5 px) va xe chay (11.4 px) cung lech; xac nhan lech calibration SNS."
+sequence_05,19,6,cam01,P2,"Kiem co calib_step cam01 tai frame cuoi 19","Do lech duy tri den frame 19 (do 16.2 px, chay 11.0 px, ~0.75 deg); xac nhan co dung."
+sequence_05,14,3,cam01,P2,"Kiem co implied_speed track 3 (95 m/s) tai frame 14","Track 3 o (18.9, -6.1) f12-14 roi nhay sang (13.6, 1.8) tai f15; doi cho voi track 8."
+sequence_05,15,8,cam01,P2,"Kiem co implied_speed track 8 (91 m/s) tai frame 15","Hop ID 8 f15 trung hop/cum diem ID 3 f14; xac nhan hoan doi ID 3-8 (LBL) cho ca 2 co."

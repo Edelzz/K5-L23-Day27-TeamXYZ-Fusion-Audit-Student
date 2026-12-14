@@ -26,8 +26,8 @@
 
 - Task CVAT local: `D27-TEAMXYZ-seq02` (Task ID `70`, 20 frame × 3 camera, 10 track từ `data/sequence_02/labels.json`, zip lưu ngoài repo tại `../d27-cvat/seq02.zip`).
 - [track_health_02.csv](../../ket-qua/track_health_02.csv) (dòng 2–11): phân bố 10 track sạch của `sequence_02`.
-- [audit_log.csv](../../ket-qua/audit_log.csv) (dòng 2–22): nhật ký quỹ `21 / 30` lượt cho `sequence_01..04` (`seq01`: 6, `seq02`: 2, `seq03`: 8, `seq04`: 5; còn dự phòng `9 / 30` lượt cho `sequence_05`; dòng 8–9 và 17 do P3 trực tiếp ghi nhận).
-- [check_report.md](../../ket-qua/check_report.md) và [flags_01..04.csv](../../ket-qua/flags_01.csv): bảng đối chiếu 8 cờ máy (2, 0, 4, 2) và 2 luật nhánh B (0 cờ trên 01–04).
+- [audit_log.csv](../../ket-qua/audit_log.csv) (dòng 2–27): nhật ký quỹ `26 / 30` lượt cho cả 5 sequence (`seq01`: 6, `seq02`: 2, `seq03`: 8, `seq04`: 5, `seq05`: 5; mọi sequence ≤ 10, mọi track ≤ 3; còn dư `4 / 30` lượt; dòng 8–9 và 17 do P3 trực tiếp ghi nhận).
+- [check_report.md](../../ket-qua/check_report.md), [flags_01..04.csv](../../ket-qua/flags_01.csv) (8/8 cờ đúng) và [flags_holdout.csv](../../ket-qua/flags_holdout.csv) (3/3 cờ đúng trên `sequence_05`: `calib_step` cam01 f12–19 `0.75 deg`, `implied_speed` track 3 & 8 f14–15 `95 / 91 m/s`).
 - Ghi nhận kiểm lại: có sử dụng AI hỗ trợ kiểm tra số liệu và soạn thảo văn bản (không đưa ảnh camera vào AI); toàn bộ số liệu đã đối chiếu lại bằng `python scripts/camera_medians.py`, `python tests/test_branch_b.py`, `python -m labkit --checkpoint flags` và kiểm tra trực tiếp trên CVAT.
 
 ## 4. Exit ticket (3 câu)
